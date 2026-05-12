@@ -51,6 +51,9 @@ backend/app/api/bqg128_routes.py
 backend/app/api/bqg840_routes.py
 backend/novels/
 
+# ===== 小说风格分析数据（从爬取小说中提取） =====
+backend/app/skills/writing/memory/
+
 # ===== 压缩包 =====
 *.zip
 

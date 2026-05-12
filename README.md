@@ -85,7 +85,11 @@ backend/
 │   │   ├── base.py                # 基础技能类
 │   │   ├── loader.py              # 技能加载器
 │   │   └── writing/
-│   │       └── handler.py         # 写作技能（去AI味）
+│   │       ├── handler.py         # 写作技能（去AI味）
+│   │       ├── prompt.md          # 写作提示词
+│   │       ├── schema.json        # 输出格式定义
+│   │       └── examples/          # 示例数据
+│   │           └── ai_smell_examples.json
 │   │
 │   ├── etl/                   # 数据处理
 │   │   ├── import_service.py      # 小说导入服务
