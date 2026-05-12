@@ -1,0 +1,109 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 240 10% 96%;
+    --foreground: 240 10% 6%;
+    --card: 0 0% 100%;
+    --card-foreground: 240 10% 6%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 240 10% 6%;
+    --primary: 252 80% 60%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 240 6% 93%;
+    --secondary-foreground: 240 10% 20%;
+    --muted: 240 6% 93%;
+    --muted-foreground: 240 5% 46%;
+    --accent: 240 6% 93%;
+    --accent-foreground: 240 10% 20%;
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+    --success: 142 71% 45%;
+    --success-foreground: 0 0% 100%;
+    --warning: 38 92% 50%;
+    --warning-foreground: 0 0% 100%;
+    --border: 240 6% 90%;
+    --input: 240 6% 90%;
+    --ring: 252 80% 60%;
+    --radius: 0.5rem;
+  }
+
+  .dark {
+    --background: 240 12% 7%;
+    --foreground: 240 5% 93%;
+    --card: 240 12% 9%;
+    --card-foreground: 240 5% 93%;
+    --popover: 240 12% 10%;
+    --popover-foreground: 240 5% 93%;
+    --primary: 252 80% 65%;
+    --primary-foreground: 240 12% 7%;
+    --secondary: 240 10% 14%;
+    --secondary-foreground: 240 5% 85%;
+    --muted: 240 10% 16%;
+    --muted-foreground: 240 5% 52%;
+    --accent: 240 10% 16%;
+    --accent-foreground: 240 5% 93%;
+    --destructive: 0 62% 55%;
+    --destructive-foreground: 0 0% 98%;
+    --success: 142 60% 50%;
+    --success-foreground: 0 0% 7%;
+    --warning: 38 80% 55%;
+    --warning-foreground: 0 0% 7%;
+    --border: 240 10% 18%;
+    --input: 240 10% 18%;
+    --ring: 252 80% 65%;
+  }
+
+  * {
+    border-color: hsl(var(--border));
+  }
+
+  body {
+    margin: 0;
+    background-color: hsl(var(--background));
+    color: hsl(var(--foreground));
+    font-feature-settings: "kern" 1;
+    font-kerning: normal;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1, h2, h3 {
+    text-wrap: balance;
+  }
+}
+
+@layer utilities {
+  .scrollbar-thin {
+    scrollbar-width: thin;
+    scrollbar-color: hsl(var(--muted)) transparent;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar-thumb {
+    background-color: hsl(var(--muted));
+    border-radius: 3px;
+  }
+
+  .prose-novel {
+    font-size: 1rem;
+    line-height: 1.85;
+    letter-spacing: 0.01em;
+    max-width: 65ch;
+  }
+
+  .prose-novel p + p {
+    margin-top: 1.25em;
+  }
+}

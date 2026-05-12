@@ -1,0 +1,84 @@
+{
+  "input_schema": {
+    "type": "object",
+    "properties": {
+      "operation": {
+        "type": "string",
+        "enum": ["generate_outline", "write_content", "check_ai_smell", "humanize"],
+        "description": "操作类型"
+      },
+      "chapter_no": {
+        "type": "integer",
+        "minimum": 0,
+        "description": "章节号（generate_outline 和 write_content 必填，其他操作可选）"
+      },
+      "context": {
+        "type": "object",
+        "properties": {
+          "characters": {
+            "type": "array",
+            "items": {"type": "object"},
+            "description": "角色信息"
+          },
+          "recent_chapters": {
+            "type": "array",
+            "items": {"type": "object"},
+            "description": "最近章节"
+          },
+          "foreshadowings": {
+            "type": "array",
+            "items": {"type": "object"},
+            "description": "伏笔信息"
+          }
+        },
+        "description": "上下文信息"
+      },
+      "outline": {
+        "type": "string",
+        "description": "章节大纲（write_content 需要）"
+      },
+      "content": {
+        "type": "string",
+        "description": "章节内容（check_ai_smell/humanize 需要）"
+      },
+      "user_instruction": {
+        "type": "string",
+        "description": "用户额外指示"
+      },
+      "novel_id": {
+        "type": "string",
+        "description": "小说ID，用于加载对应的风格配置（可选）"
+      }
+    },
+    "required": ["operation"]
+  },
+  "output_schema": {
+    "type": "object",
+    "properties": {
+      "success": {
+        "type": "boolean",
+        "description": "是否成功"
+      },
+      "operation": {
+        "type": "string",
+        "description": "执行的操作"
+      },
+      "result": {
+        "type": "object",
+        "properties": {
+          "content": {"type": "string"},
+          "word_count": {"type": "integer"},
+          "ai_smell_score": {"type": "integer"},
+          "issues": {"type": "array"},
+          "suggestions": {"type": "array"}
+        },
+        "description": "操作结果"
+      },
+      "error": {
+        "type": "string",
+        "description": "错误信息"
+      }
+    },
+    "required": ["success", "operation"]
+  }
+}

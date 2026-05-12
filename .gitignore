@@ -1,0 +1,61 @@
+# ===== IDE 配置 =====
+.idea/
+.vscode/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# ===== Claude Code 本地配置 =====
+.claude/
+
+# ===== Python 虚拟环境和缓存 =====
+.venv/
+__pycache__/
+*.py[oc]
+*.egg-info/
+build/
+dist/
+wheels/
+#后端项目
+backend/scripts/
+backend/skills/memory
+# ===== 环境变量/密钥（绝对不能入库） =====
+.env
+.env.local
+.env.*.local
+
+# ===== Node.js 依赖和构建产物 =====
+node_modules/
+dist-ssr/
+*.local
+
+# ===== 日志文件 =====
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+# ===== 第三方参考项目（非本项目源码） =====
+AIWriteX-extracted/
+inkos-master/
+
+# ===== 爬虫模块 =====
+backend/app/crawler/
+backend/app/api/crawler.py
+backend/app/api/bqg128_routes.py
+backend/app/api/bqg840_routes.py
+backend/novels/
+
+# ===== 压缩包 =====
+*.zip
+
+# ===== 运行时数据 =====
+
+# ===== 操作系统生成的文件 =====
+.DS_Store
+Thumbs.db
